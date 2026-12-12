@@ -118,3 +118,85 @@ h1 em{background:linear-gradient(90deg,#e8775a,#d9962f);-webkit-background-clip:
 .score{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .history{border:0;box-shadow:var(--shadow);border-radius:20px}
 @media(max-width:760px){header{position:static}.hero{min-height:0;border-radius:24px}.tabs{display:flex}.tabs button{flex:1;padding:10px 4px}.scene-view{height:210px}.scene-title .arab{font-size:21px}.dialog-workspace{padding:14px}.card-art{height:170px}.lesson-banner{min-height:150px}}
+
+/* ===== Frasa sehari-hari ===== */
+.phrase-test{display:inline-flex;align-items:center;gap:10px;margin:0 0 16px;padding:10px 16px;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);font-size:13px;font-weight:600;cursor:pointer}
+.phrase-test input{width:18px;height:18px;accent-color:#e08d57;margin:0}
+.phrase-list{display:grid;gap:12px;margin:0 0 18px}
+.phrase-card{display:grid;grid-template-columns:1fr auto;align-items:center;gap:16px 22px;padding:18px 22px;border-radius:20px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);transition:transform .2s ease,box-shadow .2s ease,background .2s}
+.phrase-card:hover{transform:translateY(-2px);box-shadow:0 10px 22px #3540380d,inset 0 0 0 1px var(--line)}
+.phrase-card.is-done{background:linear-gradient(120deg,#fff 40%,#eef8f0)}
+.phrase-main{display:grid;gap:2px;min-width:0}
+.phrase-main .phrase-ar{display:block;font:700 28px/1.75 'Noto Naskh Arabic',Georgia,serif;text-align:right;overflow-wrap:anywhere}
+.phrase-main>i{font-size:13px;color:#8a6a4c}
+.phrase-mean{margin-top:6px;min-height:44px}
+.phrase-mean strong{display:block;font-size:15px}
+.phrase-mean small{display:block;margin-top:2px;color:var(--muted);font-size:12px}
+.reveal{border:1.5px dashed #e0c9ac;background:var(--cream);color:#8a6a4c;border-radius:12px;padding:10px 14px;font-size:12px;font-weight:700;cursor:pointer}
+.reveal:hover{background:#fff3dc}
+.phrase-actions{display:grid;gap:8px;min-width:132px}
+.phrase-actions button{padding:9px 12px;font-size:12px;white-space:nowrap}
+@media(max-width:700px){
+  .phrase-card{grid-template-columns:1fr;padding:15px 16px}
+  .phrase-main .phrase-ar{font-size:24px}
+  .phrase-actions{grid-template-columns:1fr 1fr;min-width:0}
+}
+.kpi.p>div:nth-child(2)::before{content:'🗣️';background:var(--blue)}
+.kpi.p>div:nth-child(3)::before{content:'💬';background:var(--sand)}
+.kpi.p>div:nth-child(4)::before{content:'🏆';background:var(--cream)}
+@media(max-width:560px){.tabs{overflow-x:auto;scrollbar-width:none;gap:2px}.tabs button{flex:1 1 auto;padding:10px 6px;font-size:12px;white-space:nowrap}.tabs button small{display:none}}
+
+/* ===== Musik latar ===== */
+body{padding-bottom:74px}
+.music-ctl{position:fixed;right:18px;bottom:18px;z-index:60;display:flex;flex-direction:column;align-items:flex-end;gap:10px;font-family:'Plus Jakarta Sans',Inter,'Segoe UI',sans-serif}
+.music-bar{display:flex;align-items:center;gap:4px;padding:5px;border-radius:999px;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);box-shadow:0 10px 28px rgba(60,44,20,.18),inset 0 0 0 1px var(--line)}
+.music-fab{display:inline-flex;align-items:center;gap:9px;border:0;border-radius:999px;padding:10px 16px 10px 14px;background:#f3efe1;color:var(--ink);font-size:12px;font-weight:800;cursor:pointer;transition:background .25s}
+.music-fab.on{background:linear-gradient(135deg,#ffbe91,#ffd9b0)}
+.music-eq{display:inline-flex;align-items:flex-end;gap:2px;width:16px;height:14px}
+.music-eq i{display:block;flex:1;height:28%;border-radius:2px;background:currentColor;opacity:.65}
+.music-fab.on .music-eq i{animation:am-eq 1.1s ease-in-out infinite;opacity:.9}
+.music-eq i:nth-child(2){animation-delay:-.4s}.music-eq i:nth-child(3){animation-delay:-.75s}
+@keyframes am-eq{0%,100%{height:25%}50%{height:100%}}
+.music-gear{width:38px;height:38px;border:0;border-radius:50%;background:transparent;color:var(--muted);font-size:17px;cursor:pointer}
+.music-gear:hover,.music-gear[aria-expanded=true]{background:#f3efe1;color:var(--ink)}
+.music-fab:focus-visible,.music-gear:focus-visible,.music-panel button:focus-visible{outline:3px solid #487f9b;outline-offset:2px}
+.music-panel{display:grid;gap:10px;width:min(300px,calc(100vw - 36px));padding:16px 18px;border-radius:20px;background:#fff;box-shadow:0 18px 44px rgba(60,44,20,.22),inset 0 0 0 1px var(--line)}
+.music-panel[hidden]{display:none}
+.music-panel strong{font-size:14px}
+.music-moods{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.music-moods button{border:1.5px solid var(--line);border-radius:12px;padding:8px 4px;background:#fff;font-size:12px;font-weight:700;cursor:pointer}
+.music-moods button[aria-checked=true]{border-color:#e08d57;background:#fff1e4}
+.music-desc{margin:0;font-size:12px;color:var(--muted)}
+.music-vol{display:grid;gap:6px;font-size:12px;font-weight:700}
+.music-vol input{width:100%;accent-color:#e08d57}
+.music-panel small{font-size:11px;color:var(--muted);line-height:1.5}
+@media(max-width:760px){.music-ctl{right:12px;bottom:12px}.music-label{display:none}.music-fab{padding:11px 13px}}
+@media(prefers-reduced-motion:reduce){.music-fab.on .music-eq i{animation:none;height:70%}}
+
+/* ===== Aktivitas login murid (Ruang guru) ===== */
+.login-log{margin:0 0 28px;padding:24px 26px;border-radius:24px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);font-family:'Plus Jakarta Sans',Inter,'Segoe UI',sans-serif}
+.ll-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.ll-head h2{margin:0 0 4px;font-size:22px;letter-spacing:-.5px}
+.ll-head p{margin:0;max-width:52ch;font-size:13px;color:var(--muted)}
+.ll-tools{display:flex;gap:8px;flex-wrap:wrap}
+.ll-form{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap;margin-bottom:10px}
+.ll-form label{display:grid;gap:6px;flex:1;min-width:220px;font-size:12px;font-weight:700}
+.ll-form input{border:1.5px solid var(--line);border-radius:14px;padding:12px 15px;background:#fff;color:var(--ink);font:inherit}
+.ll-form input:focus{border-color:#487f9b;outline:0;box-shadow:0 0 0 4px rgba(72,127,155,.15)}
+.ll-msg{margin:0 0 14px;padding:12px 16px;border-radius:14px;background:var(--blue);font-size:13px}
+.ll-msg.warn{background:#ffe3dc}
+.ll-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:0 0 16px}
+.ll-stats>div{padding:14px 18px;border-radius:16px;background:var(--cream)}
+.ll-stats strong{display:block;font-size:28px;line-height:1.15;letter-spacing:-1px}
+.ll-stats small{font-size:12px;color:var(--muted)}
+.ll-filters{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 12px}
+.ll-filters select{border:1px solid #cfe0ea;border-radius:10px;padding:10px 14px;background:#fff;color:var(--ink);font-size:12px;font-weight:650}
+.ll-updated{margin-left:auto;color:var(--muted);font-size:11px}
+.ll-noname{color:var(--muted);font-weight:500}
+.ll-sub{margin:20px 0 8px;font-size:14px}
+.ll-recent{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.ll-recent li{display:flex;justify-content:space-between;gap:12px;padding:9px 14px;border-radius:12px;background:#faf8f0;font-size:13px}
+.ll-recent small{color:var(--muted);margin-left:6px}
+.ll-recent time{color:var(--muted);font-size:12px;white-space:nowrap}
+@media(max-width:700px){.login-log{padding:18px 16px}.ll-updated{margin-left:0;width:100%}}
+.login-log .table-wrap td small{display:block}
